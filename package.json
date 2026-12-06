@@ -1,0 +1,11 @@
+{
+  "name": "seruni-florist",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "images": "node scripts/make-images.js"
+  },
+  "dependencies": { "@neondatabase/serverless": "^0.10.4" },
+  "engines": { "node": ">=18" }
+}

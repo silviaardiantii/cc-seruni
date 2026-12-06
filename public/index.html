@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seruni Florist | Bunga segar, dirangkai hari ini</title>
+<meta name="description" content="Buket siap kirim atau rakit sendiri. Dirangkai pagi ini, dikirim hari ini.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><text y='.9em' font-size='9'>🌸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--leaf:#1f3a2e;--mist:#f4f2ea;--petal:#f4d3d6;--peony:#c13a66;--butter:#f7e9a9;--ink:#1f2a24;--mute:#5f6b63;
+--serif:'Fraunces',Georgia,serif;--sans:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--mist);color:var(--ink);font:400 17px/1.6 var(--sans)}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--peony);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05}
+h2{font-size:clamp(34px,4.6vw,56px)}
+header{position:sticky;top:0;z-index:20;background:rgba(244,242,234,.92);backdrop-filter:blur(8px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font:italic 600 30px var(--serif);color:var(--leaf)}
+nav{display:flex;gap:26px;align-items:center;font-size:16px}
+.pill{border:1.5px solid var(--leaf);background:none;padding:7px 18px;border-radius:99px;font-weight:500}
+.pill:hover{background:var(--leaf);color:#fff}
+.btn{display:inline-block;background:var(--peony);color:#fff;border:0;padding:14px 30px;border-radius:99px;font-weight:600}
+.btn:hover{background:#a82f55}
+.btn.ghost{background:none;color:var(--leaf);border:1.5px solid var(--leaf)}
+.btn.ghost:hover{background:var(--leaf);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+.hero{background:var(--petal);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+.hero h1{font-size:clamp(46px,6.6vw,92px);color:var(--leaf);margin-bottom:22px}
+.hero p{max-width:460px;margin-bottom:32px;font-size:19px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.blob{border-radius:58% 42% 55% 45%/48% 56% 44% 52%;overflow:hidden;background:#fbe6ea;max-width:460px;margin-left:auto;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s;animation:bloom 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bloom{from{opacity:0;transform:scale(.88) rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.blob{animation:none;transition:none}}
+
+section{padding:88px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+input,textarea,select{font:inherit;padding:10px 14px;border:1.5px solid #cfd6c8;border-radius:12px;background:#fff;width:100%}
+.tools input{width:210px}.tools select{width:auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px}
+.chips button{background:#fff;border:1.5px solid #d6dccf;padding:7px 18px;border-radius:99px;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:36px 26px}
+.card{position:relative}
+.card .open{display:block;width:100%;background:none;border:0;padding:0;text-align:left}
+.card .pic{border-radius:46% 54% 40% 60%/40% 44% 56% 60%;overflow:hidden;background:#fff;transition:border-radius .5s}
+.card:hover .pic{border-radius:60% 40% 54% 46%/54% 60% 40% 46%}
+.card h3{font-size:26px;margin-top:14px}
+.card small{color:var(--mute);font-size:15px}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.price{font-weight:600}
+.add{background:none;border:1.5px solid var(--leaf);padding:6px 16px;border-radius:99px;font-size:15px;font-weight:500}
+.add:hover{background:var(--leaf);color:#fff}
+.fav{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.85);font-size:20px;color:var(--peony);z-index:2}
+.empty{color:var(--mute);padding:30px 0}
+
+.build{background:var(--leaf);color:#f1efe6}
+.build .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.build h2{margin-bottom:12px}
+.pre{border-radius:42% 58% 50% 50%/52% 44% 56% 48%;overflow:hidden;background:#fbe6ea;max-width:420px}
+.srow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.srow small{display:block;color:#b9c8bd;font-size:14px}
+.qty{display:flex;align-items:center;gap:12px}
+.qty button{width:32px;height:32px;border-radius:50%;border:1.5px solid currentColor;background:none;font-size:18px;line-height:1}
+.qty b{min-width:20px;text-align:center}
+.build h3{font-size:24px;margin:22px 0 8px}
+.wraps{display:flex;gap:10px;flex-wrap:wrap}
+.sw{display:flex;align-items:center;gap:8px;padding:7px 14px;border:1.5px solid rgba(255,255,255,.3);border-radius:99px;font-size:15px;cursor:pointer}
+.sw input{position:absolute;opacity:0;width:0}
+.sw i{width:16px;height:16px;border-radius:50%;display:block}
+.sw:has(input:checked){background:#f1efe6;color:var(--leaf);border-color:#f1efe6}
+.sw:has(input:focus-visible){outline:3px solid var(--butter)}
+.sum{display:flex;justify-content:space-between;align-items:center;margin-top:24px;gap:16px;flex-wrap:wrap}
+.sum b{font:400 32px var(--serif)}
+.hint{color:#b9c8bd;font-size:15px;margin-top:8px;min-height:1.5em}
+
+.perks{padding:64px 0;background:var(--butter);color:var(--leaf)}
+.perks .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.perks h3{font-size:27px;margin-bottom:6px}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:32px}
+blockquote{background:#fff;padding:26px;border-radius:22px 22px 22px 4px}
+blockquote footer{margin-top:12px;color:var(--mute);font-size:15px}
+.track{background:#fff}
+.track .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.track form{display:grid;gap:12px;align-content:start}
+label{font-size:15px;font-weight:500;display:block}
+label input,label textarea{margin-top:4px;font-weight:400}
+.steps{display:flex;gap:6px;margin:16px 0}
+.steps span{flex:1;padding:8px 4px;text-align:center;font-size:14px;border-radius:10px;background:#e9ede4;color:var(--mute)}
+.steps .on{background:var(--leaf);color:#fff}
+.res{background:var(--mist);padding:22px;border-radius:18px;min-height:120px}
+footer.site{background:var(--leaf);color:#d4ddd5;padding:44px 0;font-size:15px}
+footer.site .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer.site b{font:italic 600 26px var(--serif);color:#fff}
+
+.drawer{position:fixed;inset:0 0 0 auto;width:min(430px,100%);background:var(--mist);z-index:40;transform:translateX(105%);transition:transform .35s;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(31,58,46,.25)}
+.drawer.open{transform:none}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid #dde2d6}
+.top h2{font-size:30px}
+.x{background:none;border:0;font-size:30px;line-height:1}
+.lines{flex:1;overflow:auto;padding:6px 24px}
+.line{display:grid;grid-template-columns:60px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid #dde2d6;align-items:center}
+.line img{width:60px;height:76px;object-fit:cover;border-radius:30px 30px 8px 8px}
+.line b{font:400 19px var(--serif);display:block}
+.line small{color:var(--mute)}
+.line .qty button{width:26px;height:26px;font-size:15px}
+.foot{padding:18px 24px;border-top:1px solid #dde2d6}
+.foot div{display:flex;justify-content:space-between;font-size:15px}
+.foot .tot{font:400 26px var(--serif);margin:6px 0 12px}
+.foot .btn{width:100%}
+.scrim{position:fixed;inset:0;background:rgba(31,58,46,.5);z-index:30;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+dialog{border:0;border-radius:24px;padding:30px;max-width:520px;width:calc(100% - 28px);background:var(--mist);margin:auto}
+dialog::backdrop{background:rgba(31,58,46,.6)}
+dialog h2{font-size:34px;margin-bottom:14px}
+dialog form{display:grid;gap:12px}
+.msg{color:var(--peony);min-height:1.4em;font-size:15px}
+.det{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.det .pic{border-radius:44% 56% 48% 52%/46% 50% 50% 54%;overflow:hidden}
+.det p{margin:10px 0 16px}
+.x.dx{position:absolute;top:14px;right:18px}
+@media(max-width:860px){.hero .wrap,.build .wrap,.track .wrap,.perks .wrap,.quotes,.det{grid-template-columns:1fr}.blob,.pre{margin:0 auto}nav a{display:none}section{padding:60px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#">Seruni</a>
+  <nav><a href="#koleksi">Koleksi</a><a href="#rakit">Rakit buket</a><a href="#lacak">Lacak pesanan</a>
+  <button class="pill" id="openCart">Keranjang (<span id="count">0</span>)</button></nav>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Bunga yang tiba tepat saat dibutuhkan.</h1>
+    <p>Dirangkai pagi ini, dikirim hari ini. Pilih buket siap kirim atau rakit sendiri sesuai selera.</p>
+    <div class="cta"><a class="btn" href="#koleksi">Pilih buket</a><a class="btn ghost" href="#rakit">Rakit sendiri</a></div>
+  </div>
+  <div class="blob" id="blob"><img src="/images/peony.svg" alt="Buket Peony Manja"></div>
+</div></div>
+
+<section id="koleksi"><div class="wrap">
+  <div class="head"><h2>Buket siap kirim</h2>
+    <div class="tools"><input id="q" type="search" placeholder="Cari buket" aria-label="Cari buket">
+    <select id="sort" aria-label="Urutkan"><option value="baru">Urutan awal</option><option value="asc">Harga terendah</option><option value="desc">Harga tertinggi</option></select></div></div>
+  <div class="chips" id="chips" role="group" aria-label="Pilih acara"></div>
+  <div class="grid" id="grid" aria-live="polite"><p class="empty">Memuat koleksi...</p></div>
+</div></section>
+
+<section class="build" id="rakit"><div class="wrap">
+  <div class="pre" id="pre"></div>
+  <div>
+    <h2>Rakit buketmu sendiri</h2>
+    <p style="color:#c9d6cd">Pilih tangkai dan kemasan, pratinjau berubah saat itu juga. Minimal 3 tangkai.</p>
+    <div id="stems"></div>
+    <h3>Kemasan</h3><div class="wraps" id="wraps"></div>
+    <div class="sum"><div><small style="color:#b9c8bd">Total rakitan</small><br><b id="bt">Rp0</b></div>
+    <button class="btn" id="bAdd" disabled>Masukkan ke keranjang</button></div>
+    <p class="hint" id="bHint"></p>
+  </div>
+</div></section>
+
+<div class="perks"><div class="wrap">
+  <div><h3>Dirangkai hari ini</h3><p>Pesan sebelum jam 14.00 untuk pengiriman di hari yang sama.</p></div>
+  <div><h3>Kartu ucapan gratis</h3><p>Tulis pesanmu saat memesan, kami cetak dan selipkan di buket.</p></div>
+  <div><h3>Segar sampai 7 hari</h3><p>Bunga layu sebelum waktunya? Kami ganti satu kali.</p></div>
+</div></div>
+
+<section><div class="wrap"><h2>Kata mereka yang sudah memesan</h2>
+  <div class="quotes">
+    <blockquote>Tiba tepat sebelum acara kejutan dimulai dan masih wangi. Ibu menangis bahagia.<footer>Rani, Jakarta Selatan</footer></blockquote>
+    <blockquote>Fitur rakit buketnya seru. Hasilnya sama persis dengan pratinjau.<footer>Dimas, Bekasi</footer></blockquote>
+    <blockquote>Kartu ucapannya rapi dan kurirnya sopan. Pasti pesan lagi.<footer>Sinta, Tangerang</footer></blockquote>
+  </div>
+  <p style="color:var(--mute);font-size:14px;margin-top:14px">Testimoni di atas adalah contoh, ganti dengan ulasan pelangganmu.</p>
+</div></section>
+
+<section class="track" id="lacak"><div class="wrap">
+  <div><h2>Lacak pesananmu</h2><p style="margin:12px 0 20px;color:var(--mute)">Masukkan nomor pesanan dan nomor WhatsApp yang dipakai saat memesan.</p>
+  <form id="tf"><label>Nomor pesanan<input name="id" inputmode="numeric" required></label>
+  <label>Nomor WhatsApp<input name="phone" inputmode="tel" required></label>
+  <button class="btn" style="justify-self:start">Cek status</button></form></div>
+  <div class="res" id="tres" aria-live="polite"><p class="empty" style="padding:0">Status pesanan akan muncul di sini.</p></div>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div><b>Seruni</b><br>Bunga segar untuk setiap cerita.</div>
+  <div>WhatsApp: 0812-0000-0000<br>Instagram: @seruni.florist<br>Buka setiap hari, 08.00 sampai 20.00</div>
+</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Keranjang" aria-hidden="true">
+  <div class="top"><h2>Keranjang</h2><button class="x" id="closeCart" aria-label="Tutup keranjang">&times;</button></div>
+  <div class="lines" id="lines"></div>
+  <div class="foot"><div><span>Subtotal</span><span id="sub">Rp0</span></div><div><span id="shl">Ongkir</span><span id="ship">Rp0</span></div>
+  <div class="tot"><span>Total</span><span id="total">Rp0</span></div>
+  <button class="btn" id="checkout">Lanjut memesan</button></div>
+</aside>
+
+<dialog id="dlg">
+  <div id="formBox"><h2>Data pemesanan</h2>
+  <form id="form">
+    <label>Nama penerima atau pemesan<input name="name" required autocomplete="name"></label>
+    <label>Nomor WhatsApp<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="0812xxxxxxxx"></label>
+    <label>Alamat pengiriman<textarea name="address" rows="2" required minlength="10"></textarea></label>
+    <label>Tanggal pengiriman<input type="date" name="deliver_on" required></label>
+    <label>Pesan di kartu ucapan (opsional)<textarea name="message" rows="2" maxlength="200"></textarea></label>
+    <div class="msg" id="msg" role="alert"></div>
+    <button class="btn" id="send">Kirim pesanan</button>
+    <button type="button" class="btn ghost" id="cancel">Batal</button>
+  </form></div>
+  <div id="okBox" hidden><h2>Pesanan diterima</h2><p id="okTxt"></p><br><button class="btn" id="okClose">Selesai</button></div>
+</dialog>
+
+<dialog id="det"><button class="x dx" id="detX" aria-label="Tutup">&times;</button><div class="det" id="detBody"></div></dialog>
+
+<script src="/flowers.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const rp = n => 'Rp' + Number(n).toLocaleString('id-ID');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
+const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const FEE = 20000, FREE = 500000;
+let P = [], occ = 'Semua', q = '', sort = 'baru', cart = ls('cart', []), fav = ls('fav', []);
+const B = { c: {}, wrap: null };
+const byId = id => P.find(p => p.id === id);
+const bouquets = () => P.filter(p => p.category === 'Buket');
+
+async function load() {
+  try {
+    const r = await fetch('/api/products'); if (!r.ok) throw 0;
+    P = await r.json(); cart = cart.filter(i => byId(i.id));
+    chips(); grid(); builder(); renderCart();
+  } catch { $('#grid').innerHTML = '<p class="empty">Koleksi gagal dimuat. Muat ulang halaman ini.</p>'; }
+}
+function chips() {
+  const o = ['Semua', 'Favorit', ...new Set(bouquets().map(p => p.occasion))];
+  $('#chips').innerHTML = o.map(c => `<button aria-pressed="${c === occ}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+}
+function grid() {
+  let l = bouquets().filter(p => (occ === 'Semua' || (occ === 'Favorit' ? fav.includes(p.id) : p.occasion === occ)) && (p.name + p.description).toLowerCase().includes(q));
+  if (sort !== 'baru') l.sort((a, b) => sort === 'asc' ? a.price - b.price : b.price - a.price);
+  $('#grid').innerHTML = l.length ? l.map(p => `<article class="card">
+    <button class="fav" data-f="${p.id}" aria-pressed="${fav.includes(p.id)}" aria-label="Simpan ${esc(p.name)} ke favorit">${fav.includes(p.id) ? '♥' : '♡'}</button>
+    <button class="open" data-o="${p.id}"><div class="pic"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy"></div><h3>${esc(p.name)}</h3><small>${esc(p.occasion)}</small></button>
+    <div class="row"><span class="price">${rp(p.price)}</span><button class="add" data-a="${p.id}">Tambah</button></div></article>`).join('')
+    : '<p class="empty">' + (occ === 'Favorit' ? 'Belum ada favorit. Tekan ikon hati pada buket yang kamu suka.' : 'Tidak ada buket yang cocok. Coba kata kunci lain.') + '</p>';
+}
+function add(id, n = 1) { const f = cart.find(i => i.id === id); f ? f.qty += n : cart.push({ id, qty: n }); put('cart', cart); renderCart(); }
+const sub = () => cart.reduce((s, i) => s + (byId(i.id)?.price || 0) * i.qty, 0);
+function renderCart() {
+  $('#count').textContent = cart.reduce((s, i) => s + i.qty, 0);
+  $('#lines').innerHTML = cart.length ? cart.map((i, k) => { const p = byId(i.id); return `<div class="line"><img src="${esc(p.image)}" alt=""><div><b>${esc(p.name)}</b><small>${esc(p.category)}, ${rp(p.price)}</small>
+    <div class="qty"><button data-k="${k}" data-d="-1" aria-label="Kurangi">-</button>${i.qty}<button data-k="${k}" data-d="1" aria-label="Tambah">+</button></div></div><span>${rp(p.price * i.qty)}</span></div>`; }).join('')
+    : '<p class="empty">Keranjang masih kosong. Pilih buket atau rakit sendiri.</p>';
+  const s = sub(), sh = s >= FREE || !s ? 0 : FEE;
+  $('#sub').textContent = rp(s); $('#ship').textContent = rp(sh); $('#total').textContent = rp(s + sh);
+  $('#shl').textContent = s && s < FREE ? `Ongkir (gratis di atas ${rp(FREE)})` : 'Ongkir';
+  $('#checkout').disabled = !cart.length;
+}
+const drawer = o => { $('#drawer').classList.toggle('open', o); $('#scrim').classList.toggle('on', o); $('#drawer').setAttribute('aria-hidden', !o); };
+
+// Rakit buket
+function builder() {
+  const stems = P.filter(p => p.category === 'Tangkai'), wraps = P.filter(p => p.category === 'Kemasan');
+  if (!B.wrap && wraps[0]) B.wrap = wraps[0].id;
+  $('#stems').innerHTML = stems.map(s => `<div class="srow"><span>${esc(s.name)}<small>${rp(s.price)} per tangkai</small></span><span class="qty"><button data-s="${s.id}" data-d="-1" aria-label="Kurangi ${esc(s.name)}">-</button><b>${B.c[s.id] || 0}</b><button data-s="${s.id}" data-d="1" aria-label="Tambah ${esc(s.name)}">+</button></span></div>`).join('');
+  $('#wraps').innerHTML = wraps.map(w => `<label class="sw"><input type="radio" name="wrap" value="${w.id}" ${w.id === B.wrap ? 'checked' : ''}><i style="background:${w.extra.split(':')[1]}"></i>${esc(w.name)}</label>`).join('');
+  preview();
+}
+function preview() {
+  const stems = P.filter(p => p.category === 'Tangkai'), w = byId(B.wrap);
+  const list = stems.filter(s => B.c[s.id]).map(s => { const [t, c] = s.extra.split(':'); return [t, c, B.c[s.id]]; });
+  const n = list.reduce((a, l) => a + l[2], 0);
+  $('#pre').innerHTML = Flowers.bouquet(Flowers.layout(list), { wrap: w ? w.extra.split(':')[1] : '#d9b98a', bg: '#fbe6ea', id: 'pv' });
+  const total = stems.reduce((s, x) => s + x.price * (B.c[x.id] || 0), 0) + (w && n ? w.price : 0);
+  $('#bt').textContent = rp(total); $('#bAdd').disabled = n < 3;
+  $('#bHint').textContent = n < 3 ? `Tambahkan ${3 - n} tangkai lagi untuk mulai.` : `${n} tangkai siap dirangkai.`;
+}
+
+function detail(id) {
+  const p = byId(id);
+  $('#detBody').innerHTML = `<div class="pic"><img src="${esc(p.image)}" alt="${esc(p.name)}"></div><div><small>${esc(p.occasion)}</small><h2 style="font-size:38px">${esc(p.name)}</h2><p>${esc(p.description)}</p><p class="price" style="font-size:22px">${rp(p.price)}</p><button class="btn" data-a="${p.id}">Tambah ke keranjang</button></div>`;
+  $('#det').showModal();
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.c) { occ = t.dataset.c; chips(); grid(); }
+  else if (t.dataset.f) { const id = +t.dataset.f; fav = fav.includes(id) ? fav.filter(x => x !== id) : [...fav, id]; put('fav', fav); grid(); }
+  else if (t.dataset.o) detail(+t.dataset.o);
+  else if (t.dataset.a) { add(+t.dataset.a); $('#det').close(); drawer(true); }
+  else if (t.dataset.k) { const k = +t.dataset.k; cart[k].qty += +t.dataset.d; if (cart[k].qty < 1) cart.splice(k, 1); put('cart', cart); renderCart(); }
+  else if (t.dataset.s) { const id = +t.dataset.s, v = Math.max(0, (B.c[id] || 0) + +t.dataset.d); B.c[id] = Math.min(v, 30); t.parentElement.querySelector('b').textContent = B.c[id]; preview(); }
+});
+$('#wraps').onchange = e => { B.wrap = +e.target.value; preview(); };
+$('#bAdd').onclick = () => {
+  Object.entries(B.c).forEach(([id, n]) => n && add(+id, n)); add(B.wrap);
+  B.c = {}; builder(); drawer(true);
+};
+$('#q').oninput = e => { q = e.target.value.toLowerCase(); grid(); };
+$('#sort').onchange = e => { sort = e.target.value; grid(); };
+$('#openCart').onclick = () => drawer(true);
+$('#closeCart').onclick = $('#scrim').onclick = () => drawer(false);
+document.addEventListener('keydown', e => e.key === 'Escape' && drawer(false));
+$('#detX').onclick = () => $('#det').close();
+
+const tomorrow = () => new Date(Date.now() + 7 * 3600e3 + 864e5).toISOString().slice(0, 10);
+const todayS = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+$('#checkout').onclick = () => { const d = $('#form').deliver_on; d.min = todayS(); if (!d.value) d.value = tomorrow(); $('#msg').textContent = ''; $('#formBox').hidden = false; $('#okBox').hidden = true; $('#dlg').showModal(); };
+$('#cancel').onclick = $('#okClose').onclick = () => $('#dlg').close();
+$('#form').onsubmit = async e => {
+  e.preventDefault(); const btn = $('#send'); btn.disabled = true; $('#msg').textContent = '';
+  const body = Object.fromEntries(new FormData(e.target)); body.items = cart;
+  try {
+    const r = await fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const d = await r.json(); if (!r.ok) throw new Error(d.error);
+    cart = []; put('cart', cart); renderCart(); drawer(false); e.target.reset();
+    $('#okTxt').textContent = `Nomor pesananmu #${d.id}. Total ${rp(d.total)} (ongkir ${d.shipping ? rp(d.shipping) : 'gratis'}). Kami akan menghubungi lewat WhatsApp untuk pembayaran. Simpan nomor ini untuk melacak pesanan.`;
+    $('#formBox').hidden = true; $('#okBox').hidden = false;
+  } catch (err) { $('#msg').textContent = err.message || 'Pesanan gagal dikirim. Coba lagi.'; }
+  btn.disabled = false;
+};
+
+$('#tf').onsubmit = async e => {
+  e.preventDefault(); const f = e.target, out = $('#tres');
+  out.textContent = 'Mencari pesanan...';
+  try {
+    const r = await fetch(`/api/orders?id=${encodeURIComponent(f.id.value)}&phone=${encodeURIComponent(f.phone.value)}`);
+    const d = await r.json(); if (!r.ok) throw new Error(d.error);
+    const S = ['Diproses', 'Dirangkai', 'Dikirim', 'Selesai'], at = Math.max(0, S.indexOf(d.status));
+    out.innerHTML = `<h3 style="font-size:26px">Pesanan #${d.id}</h3><div class="steps">${S.map((s, i) => `<span class="${i <= at ? 'on' : ''}">${s}</span>`).join('')}</div>
+      <p>${d.items.map(i => `${esc(i.name)} x${i.qty}`).join(', ')}</p><p>Dikirim tanggal ${esc(d.deliver_on)}. Total ${rp(d.total)}.</p>`;
+  } catch (err) { out.innerHTML = `<p class="empty" style="padding:0">${esc(err.message || 'Gagal memeriksa pesanan.')}</p>`; }
+};
+
+// Buket di hero mengikuti gerak kursor
+const hero = $('.hero'), blob = $('#blob');
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) hero.addEventListener('pointermove', e => {
+  const r = blob.getBoundingClientRect();
+  blob.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 14 + 'deg');
+  blob.style.setProperty('--rx', ((e.clientY - r.top) / r.height - .5) * -14 + 'deg');
+});
+load();
+</script>
+</body>
+</html>
